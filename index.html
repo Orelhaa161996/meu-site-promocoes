@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Curadoria de ofertas e produtos recomendados com links de afiliado." />
+  <title>Achados Inteligentes | Promoções e Recomendações</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #101827;
+      --panel-2: #162238;
+      --text: #eef4ff;
+      --muted: #9fb0cc;
+      --brand: #ffb020;
+      --brand-2: #34d399;
+      --danger: #fb7185;
+      --border: rgba(255,255,255,.09);
+      --shadow: 0 20px 70px rgba(0,0,0,.35);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, rgba(255,176,32,.16), transparent 28%),
+                  radial-gradient(circle at top right, rgba(52,211,153,.12), transparent 26%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    a { color: inherit; }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(16px);
+      background: rgba(7, 11, 20, .76);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      letter-spacing: -.04em;
+    }
+
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--brand), #ff6b00);
+      color: #111827;
+      box-shadow: 0 10px 30px rgba(255,176,32,.25);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+    }
+
+    .hero {
+      padding: 64px 0 34px;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(255,255,255,.04);
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 6vw, 72px);
+      line-height: .92;
+      margin: 0 0 18px;
+      letter-spacing: -.07em;
+    }
+
+    .highlight { color: var(--brand); }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.65;
+      max-width: 650px;
+      margin: 0 0 26px;
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .hero-card ul {
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .disclosure {
+      background: rgba(255,176,32,.12);
+      border: 1px solid rgba(255,176,32,.28);
+      color: #ffe6b0;
+      padding: 14px 16px;
+      border-radius: 16px;
+      margin: 18px 0 0;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 24px 0 26px;
+    }
+
+    input, select {
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      outline: none;
+      min-height: 48px;
+    }
+
+    input { flex: 1 1 260px; }
+    select { flex: 0 0 220px; }
+    option { background: #111827; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      padding-bottom: 60px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, var(--panel), rgba(16,24,39,.72));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      box-shadow: 0 14px 36px rgba(0,0,0,.22);
+    }
+
+    .thumb {
+      height: 210px;
+      background: var(--panel-2);
+      display: grid;
+      place-items: center;
+      padding: 18px;
+    }
+
+    .thumb img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 20px 20px rgba(0,0,0,.22));
+    }
+
+    .content {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .tag-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 12px;
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: rgba(52,211,153,.12);
+      color: #b7f7dc;
+      border: 1px solid rgba(52,211,153,.22);
+    }
+
+    .tag.hot {
+      background: rgba(251,113,133,.12);
+      color: #fecdd3;
+      border-color: rgba(251,113,133,.24);
+    }
+
+    .card h2 {
+      font-size: 18px;
+      margin: 0;
+      letter-spacing: -.02em;
+    }
+
+    .card p {
+      color: var(--muted);
+      line-height: 1.55;
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .btn {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--brand), #ff7a00);
+      color: #111827;
+      font-weight: 900;
+      padding: 13px 14px;
+      border-radius: 14px;
+      transition: transform .15s ease, filter .15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      padding: 30px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    section.info {
+      padding: 18px 0 70px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .info-box {
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .info-box strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      padding: 28px 0;
+      font-size: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding-top: 42px; }
+      .grid, .info-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav { align-items: flex-start; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 580px) {
+      .grid, .info-grid { grid-template-columns: 1fr; }
+      .toolbar { flex-direction: column; }
+      select { flex-basis: auto; width: 100%; }
+      h1 { font-size: 42px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <div class="logo-mark">⚡</div>
+        <span>Achados Inteligentes</span>
+      </div>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#produtos">Produtos</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#aviso">Aviso afiliado</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero">
+      <div>
+        <div class="badge">🚀 Curadoria manual • custo zero • links afiliados</div>
+        <h1>Ofertas úteis, <span class="highlight">sem enrolação</span>.</h1>
+        <p>Uma vitrine simples para organizar produtos recomendados da Amazon. Confira a descrição, escolha uma categoria e veja o produto direto na loja.</p>
+        <div id="aviso" class="disclosure">
+          Como associado da Amazon, posso receber comissão por compras qualificadas. Os preços e a disponibilidade podem mudar na Amazon; confira sempre as informações finais na página do produto antes de comprar.
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <strong>Regras do MVP seguro</strong>
+        <ul>
+          <li>Não exibimos preço manual fixo.</li>
+          <li>Não prometemos desconto sem conferir.</li>
+          <li>Cada produto recebe uma descrição própria.</li>
+          <li>O clique leva diretamente para a Amazon.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="produtos" class="container">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Buscar produto, categoria ou palavra-chave..." aria-label="Buscar produtos" />
+        <select id="category" aria-label="Filtrar por categoria">
+          <option value="todos">Todas as categorias</option>
+        </select>
+      </div>
+
+      <div id="grid" class="grid" aria-live="polite"></div>
+    </section>
+
+    <section id="como-funciona" class="container info">
+      <div class="info-grid">
+        <div class="info-box">
+          <strong>1. Você edita os produtos</strong>
+          Troque nome, categoria, descrição, imagem e link afiliado no bloco <code>produtos</code> dentro do HTML.
+        </div>
+        <div class="info-box">
+          <strong>2. Publica grátis</strong>
+          Suba este arquivo como <code>index.html</code> no GitHub Pages, Cloudflare Pages ou Netlify.
+        </div>
+        <div class="info-box">
+          <strong>3. Cresce com conteúdo</strong>
+          Crie páginas de review, listas comparativas e guias de compra para gerar tráfego orgânico.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Achados Inteligentes. Este site usa links de afiliado e não representa a Amazon.
+    </div>
+  </footer>
+
+  <script>
+    // EDITE SEUS PRODUTOS AQUI.
+    // Dica: substitua os links por links afiliados gerados na sua conta Amazon Associados.
+    // Evite colocar preços manuais fixos; eles mudam e podem gerar problema de conformidade.
+    const produtos = [
+      {
+        nome: "Echo Dot com Alexa",
+        categoria: "Casa inteligente",
+        descricao: "Caixa inteligente popular para música, alarmes, automações e comandos por voz.",
+        imagem: "https://m.media-amazon.com/images/I/71xoR4A6q-L._AC_SL1000_.jpg",
+        link: "https://www.amazon.com.br/?tag=SEUTAG-20",
+        destaque: true
+      },
+      {
+        nome: "Kindle básico",
+        categoria: "Leitura",
+        descricao: "Boa escolha para quem quer ler mais com tela antirreflexo e bateria duradoura.",
+        imagem: "https://m.media-amazon.com/images/I/61qMd6r9Y-L._AC_SL1000_.jpg",
+        link: "https://www.amazon.com.br/?tag=SEUTAG-20",
+        destaque: true
+      },
+      {
+        nome: "Suporte articulado para monitor",
+        categoria: "Setup",
+        descricao: "Ajuda a liberar espaço na mesa e melhorar a ergonomia do computador.",
+        imagem: "https://m.media-amazon.com/images/I/61JQqgK6YLL._AC_SL1500_.jpg",
+        link: "https://www.amazon.com.br/?tag=SEUTAG-20",
+        destaque: false
+      },
+      {
+        nome: "Organizador de cabos",
+        categoria: "Setup",
+        descricao: "Item barato e útil para deixar mesa, TV ou escritório mais organizado.",
+        imagem: "https://m.media-amazon.com/images/I/61x0Q4npVQL._AC_SL1500_.jpg",
+        link: "https://www.amazon.com.br/?tag=SEUTAG-20",
+        destaque: false
+      },
+      {
+        nome: "Garrafa térmica inox",
+        categoria: "Casa",
+        descricao: "Produto prático para manter bebidas frias ou quentes durante o dia.",
+        imagem: "https://m.media-amazon.com/images/I/61lS4LkNjoL._AC_SL1500_.jpg",
+        link: "https://www.amazon.com.br/?tag=SEUTAG-20",
+        destaque: false
+      },
+      {
+        nome: "Ring light de mesa",
+        categoria: "Criadores",
+        descricao: "Útil para chamadas de vídeo, gravações, lives e conteúdo para redes sociais.",
+        imagem: "https://m.media-amazon.com/images/I/61SG2hb7-+L._AC_SL1500_.jpg",
+        link: "https://www.amazon.com.br/?tag=SEUTAG-20",
+        destaque: true
+      }
+    ];
+
+    const grid = document.querySelector('#grid');
+    const search = document.querySelector('#search');
+    const category = document.querySelector('#category');
+    const year = document.querySelector('#year');
+
+    year.textContent = new Date().getFullYear();
+
+    function normalizar(texto) {
+      return String(texto).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function preencherCategorias() {
+      const categorias = [...new Set(produtos.map(p => p.categoria))].sort();
+      categorias.forEach(cat => {
+        const option = document.createElement('option');
+        option.value = cat;
+        option.textContent = cat;
+        category.appendChild(option);
+      });
+    }
+
+    function renderizar() {
+      const termo = normalizar(search.value);
+      const cat = category.value;
+
+      const filtrados = produtos.filter(produto => {
+        const texto = normalizar(`${produto.nome} ${produto.categoria} ${produto.descricao}`);
+        const bateBusca = texto.includes(termo);
+        const bateCategoria = cat === 'todos' || produto.categoria === cat;
+        return bateBusca && bateCategoria;
+      });
+
+      grid.innerHTML = '';
+
+      if (!filtrados.length) {
+        grid.innerHTML = '<div class="empty">Nenhum produto encontrado. Tente outra busca ou categoria.</div>';
+        return;
+      }
+
+      filtrados.forEach(produto => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="thumb">
+            <img src="${produto.imagem}" alt="${produto.nome}" loading="lazy" onerror="this.src='https://placehold.co/600x420/162238/eef4ff?text=Produto'" />
+          </div>
+          <div class="content">
+            <div class="tag-row">
+              <span class="tag">${produto.categoria}</span>
+              ${produto.destaque ? '<span class="tag hot">Destaque</span>' : ''}
+            </div>
+            <h2>${produto.nome}</h2>
+            <p>${produto.descricao}</p>
+            <a class="btn" href="${produto.link}" target="_blank" rel="nofollow sponsored noopener noreferrer">Ver na Amazon →</a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    search.addEventListener('input', renderizar);
+    category.addEventListener('change', renderizar);
+
+    preencherCategorias();
+    renderizar();
+  </script>
+</body>
+</html>
